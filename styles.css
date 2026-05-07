@@ -1,0 +1,319 @@
+/* ── Reset & base ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --accent:      hsl(242, 81%, 60%);
+    --accent-lt:   hsl(242, 81%, 70%);
+    --accent-llt:  hsl(242, 81%, 80%);
+    --surface:     #1a1a2e;
+    --panel-bg:    #16213e;
+    --header-bg:   rgb(228, 228, 228);
+    --text:        #f0f0f0;
+    --muted:       #aaa;
+    --success:     #4ade80;
+    --error:       #f87171;
+    --radius:      12px;
+    --shadow:      0 4px 24px rgba(0,0,0,.45);
+}
+
+body {
+    background-color: var(--surface);
+    background-image:
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle fill="%23FFFDEC" stroke="%23FFFDEC" stroke-width="28" r="15" cx="40" cy="65"><animate attributeName="cy" calcMode="spline" dur="3.2" values="65;135;65;" keySplines=".5 0 .5 1;.5 0 .5 1" repeatCount="indefinite" begin="-.4"></animate></circle><circle fill="%23FFFDEC" stroke="%23FFFDEC" stroke-width="28" r="15" cx="100" cy="65"><animate attributeName="cy" calcMode="spline" dur="3.2" values="65;135;65;" keySplines=".5 0 .5 1;.5 0 .5 1" repeatCount="indefinite" begin="-.2"></animate></circle><circle fill="%23FFFDEC" stroke="%23FFFDEC" stroke-width="28" r="15" cx="160" cy="65"><animate attributeName="cy" calcMode="spline" dur="3.2" values="65;135;65;" keySplines=".5 0 .5 1;.5 0 .5 1" repeatCount="indefinite" begin="0"></animate></circle></svg>');
+    background-repeat: no-repeat;
+    background-size: 100%;
+    background-position: top;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 50px;
+    background-color: var(--header-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+h1 {
+    user-select: none;
+    color: black;
+    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.4rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,.2);
+    transition: color .3s ease;
+}
+
+/* ── Main section ──────────────────────────────────────────────── */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 50px - 35px);
+    padding: 2rem 1rem 80px;
+}
+
+section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+/* ── Password label ────────────────────────────────────────────── */
+#label {
+    color: whitesmoke;
+    font-family: cursive;
+    font-weight: bold;
+    font-size: 1.4rem;
+    text-shadow: 3px 3px 8px black;
+    margin-bottom: 16px;
+}
+
+/* ── Password input row ────────────────────────────────────────── */
+#imgContainer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+input[type="text"],
+input[type="password"] {
+    caret-color: rgb(255, 0, 43);
+    text-align: center;
+    border-radius: 8px;
+    height: 44px;
+    border: solid 3px black;
+    font-size: 1.15rem;
+    font-weight: bold;
+    font-family: monospace;
+    box-shadow: var(--shadow);
+    padding: 3px 10px;
+    /* width: min(260px, 70vw); */
+    width: calc(fit-content + 5px);
+    outline: none;
+    background: white;
+    color: #111;
+    letter-spacing: 0.05em;
+    transition: border-color .2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: var(--accent);
+}
+
+.eyes {
+    cursor: pointer;
+    height: 32px;
+    width: 35px;
+    background-color: white;
+    border-radius: 50%;
+    padding: 2px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.3);
+    transition: transform .15s;
+}
+.eyes:hover { transform: scale(1.1); }
+.eyes:active { transform: scale(0.95); }
+
+/* ── Copy feedback ─────────────────────────────────────────────── */
+.copy-feedback {
+    color: var(--success);
+    font-weight: bold;
+    font-size: 0.85rem;
+    height: 1.2em;
+    margin-top: 6px;
+    transition: opacity .3s;
+}
+
+/* ── Button rows ───────────────────────────────────────────────── */
+.btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+/* ── Shared button base ────────────────────────────────────────── */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+    height: 36px;
+    transition: background-color .15s, transform .1s;
+}
+button:active { transform: scale(0.93); }
+
+.primary-btn {
+    background-color: var(--accent);
+    color: white;
+}
+.primary-btn:hover  { background-color: var(--accent-lt); }
+.primary-btn:active { background-color: var(--accent-llt); }
+
+.copy-btn {
+    background-color: #0f766e;
+    color: white;
+}
+.copy-btn:hover  { background-color: #0d9488; }
+.copy-btn:active { background-color: #14b8a6; }
+
+.refresh-btn {
+    background-color: hsl(0, 0%, 85%);
+    color: black;
+}
+.refresh-btn:hover  { background-color: hsl(0, 0%, 95%); }
+.refresh-btn:active {
+    transform: scale(0.98);
+    background-color: white;
+}
+
+.full-btn { width: 100%; }
+
+/* ── Overlay ───────────────────────────────────────────────────── */
+#overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 90;
+    backdrop-filter: blur(2px);
+}
+#overlay.show { display: block; }
+
+/* ── Settings panel (slide-in from right) ──────────────────────── */
+#settingsPanel {
+    position: fixed;
+    top: 0;
+    right: -360px;
+    width: min(340px, 92vw);
+    height: 100%;
+    background: var(--panel-bg);
+    z-index: 100;
+    box-shadow: -4px 0 32px rgba(0,0,0,.6);
+    transition: right .3s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid rgba(255,255,255,.08);
+}
+#settingsPanel.open { right: 0; }
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.panel-header h2 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.close-btn {
+    background: none;
+    color: var(--muted);
+    font-size: 1.1rem;
+    padding: 2px 6px;
+    height: auto;
+    border-radius: 6px;
+    line-height: 1;
+}
+.close-btn:hover { color: white; background: rgba(255,255,255,.1); }
+
+.panel-body {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Length slider */
+.setting-label {
+    display: block;
+    font-weight: bold;
+    color: var(--text);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    height: 6px;
+    cursor: pointer;
+}
+
+/* Checkboxes */
+.checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 0.92rem;
+    user-select: none;
+}
+
+.check-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+/* Error message inside panel */
+.error-msg {
+    color: var(--error);
+    font-size: 0.85rem;
+    font-weight: bold;
+    background: rgba(248,113,113,.12);
+    border: 1px solid rgba(248,113,113,.3);
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 35px;
+    background-color: var(--header-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 4px 12px;
+    box-shadow: 0 -2px 8px rgba(0,0,0,.3);
+}
+
+.icons {
+    height: 22px;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
+    transition: transform .15s;
+}
+.icons:hover { transform: scale(1.15); }
